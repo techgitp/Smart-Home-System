@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f4f9; text-align: center; padding: 20px; }
+        h1 { color: #333; }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .status-on { color: #2ecc71; font-weight: bold; }
+        .status-off { color: #e74c3c; font-weight: bold; }
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-on { background-color: #e74c3c; } /* Button to turn OFF */
+        .btn-off { background-color: #2ecc71; } /* Button to turn ON */
+    </style>
+</head>
+<body>
+
+    <h1>🏠 Smart Home Control Panel</h1>
+    <p>Manage your IoT devices from anywhere.</p>
+
+    <div class="grid-container">
+        {% for device in devices %}
+        <div class="card">
+            <h3>{{ device[1] }}</h3> <p>Status: 
+                {% if device[2] == 1 %}
+                    <span class="status-on">ON 🟢</span>
+                {% else %}
+                    <span class="status-off">OFF 🔴</span>
+                {% endif %}
+            </p>
+
+            <a href="/toggle/{{ device[0] }}" class="btn {% if device[2] == 1 %}btn-on{% else %}btn-off{% endif %}">
+                {% if device[2] == 1 %} Turn OFF {% else %} Turn ON {% endif %}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
